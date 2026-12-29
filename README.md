@@ -1,4 +1,29 @@
-# GitHub Repository Bootstrap
+# UrbanPlanningTwinForge
+
+**Status: candidate — product readiness is deferred.**
+
+UrbanPlanningTwinForge is a proposed urban-planning digital-twin and simulation workspace representing city assets and spatial-temporal systems, testing planning scenarios, and evaluating impacts on urban development and services. The product must provide validated simulation capabilities—not merely visualization or a generic GIS layer.
+
+This repository is a prepared engineering foundation only. It does not currently model city systems, simulate planning interventions, estimate urban impacts, or provide planning recommendations. No target city, authoritative asset inventory, validated simulation model, planning authority, or production dataset is connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and direct evidence for a distinct planning authority, municipality, infrastructure operator, or planning-consultant workflow.
+- A defined first city/region, asset classes, spatial and temporal resolution, and decision questions.
+- Authoritative, permissioned geospatial and temporal sources with provenance, update cadence, coordinate reference systems, coverage, and quality metadata.
+- Explicit simulation mechanisms, assumptions, calibration data, validation against observed outcomes, and uncertainty quantification.
+- Reproducible scenario comparison with baselines, sensitivity analysis, and clear separation between observed facts, model outputs, and assumptions.
+- Assessment of distributional impacts, accessibility, environmental effects, equity, and potential harms to communities.
+- Privacy and governance for location-sensitive or personal data, tenant isolation, access controls, retention/deletion, and audit.
+- Representative permissioned fixtures, spatial/temporal consistency tests, model validation, reproducibility, security review, and expert planning validation.
+- Evidence of non-overlap with shared geospatial, digital-twin, analytics, and optimization capabilities, plus an approved distribution/support/naming strategy.
+
+**Naming status:** UrbanPlanningTwinForge is provisional and not legally or commercially cleared.
+
+Do not use this repository as an authoritative source of zoning, permit, safety, or planning decisions. No simulation fidelity, impact prediction, or public-interest outcome is claimed.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
