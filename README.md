@@ -1,89 +1,63 @@
 # UrbanPlanningTwinForge
 
-**Status: candidate — product readiness is deferred.**
+**Status: candidate concept — product implementation and release readiness are deferred.**
 
 UrbanPlanningTwinForge is a proposed urban-planning digital-twin and simulation workspace representing city assets and spatial-temporal systems, testing planning scenarios, and evaluating impacts on urban development and services. The product must provide validated simulation capabilities—not merely visualization or a generic GIS layer.
 
 This repository is a prepared engineering foundation only. It does not currently model city systems, simulate planning interventions, estimate urban impacts, or provide planning recommendations. No target city, authoritative asset inventory, validated simulation model, planning authority, or production dataset is connected.
 
-## Product readiness boundary
-
-Product implementation remains deferred until the project has:
-- A named accountable owner and direct evidence for a distinct planning authority, municipality, infrastructure operator, or planning-consultant workflow.
-- A defined first city/region, asset classes, spatial and temporal resolution, and decision questions.
-- Authoritative, permissioned geospatial and temporal sources with provenance, update cadence, coordinate reference systems, coverage, and quality metadata.
-- Explicit simulation mechanisms, assumptions, calibration data, validation against observed outcomes, and uncertainty quantification.
-- Reproducible scenario comparison with baselines, sensitivity analysis, and clear separation between observed facts, model outputs, and assumptions.
-- Assessment of distributional impacts, accessibility, environmental effects, equity, and potential harms to communities.
-- Privacy and governance for location-sensitive or personal data, tenant isolation, access controls, retention/deletion, and audit.
-- Representative permissioned fixtures, spatial/temporal consistency tests, model validation, reproducibility, security review, and expert planning validation.
-- Evidence of non-overlap with shared geospatial, digital-twin, analytics, and optimization capabilities, plus an approved distribution/support/naming strategy.
-
 **Naming status:** UrbanPlanningTwinForge is provisional and not legally or commercially cleared.
 
-Do not use this repository as an authoritative source of zoning, permit, safety, or planning decisions. No simulation fidelity, impact prediction, or public-interest outcome is claimed.
+## Proposed planning workflow
 
----
+Subject to planning-authority and data-owner evidence, the concept may support:
+- Representing selected city assets and spatial-temporal systems.
+- Defining planning scenarios and explicit intervention assumptions.
+- Comparing scenarios against baselines and observed evidence.
+- Evaluating potential impacts on urban development and services.
+- Presenting uncertainty, sensitivity, distributional impacts, and community effects for expert review.
 
-[GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
+These are candidate workflow areas, not implemented product features. The first city/region, asset classes, spatial and temporal resolution, and decision questions remain undecided.
 
-**A GitHub-native foundation for repository standards and agent work recovery—without surrendering repository ownership to an external control plane.**
+## Data provenance and simulation validity
 
-A conventional repository template solves the first day of a project. Bootstrap addresses two harder lifecycle problems: safely evolving shared engineering standards, and giving AI agents durable, recoverable work state without introducing an external state service or transferring repository ownership.
+Any future model needs authoritative, permissioned geospatial and temporal sources with provenance, update cadence, coordinate reference systems, coverage, and quality metadata.
 
-This repository is both the maintained implementation and the canonical GitHub template source. It supports three deliberate workflows:
+Simulation mechanisms, assumptions, calibration data, and validation against observed outcomes must be explicit. Scenario comparisons need reproducible baselines, sensitivity analysis, uncertainty quantification, and clear separation between observed facts, model outputs, and assumptions. Visualization alone is not a validated digital twin.
 
-- **Initialize** new repositories from a reusable engineering baseline.
-- **Adopt** existing repositories through read-only assessment and a reviewable pull request, without recreating the project.
-- **Update** shared, explicitly managed files from an immutable Bootstrap revision through a deterministic plan and destination pull request.
+## Public-interest, equity, and privacy
 
-The design is ownership-aware: shared files can evolve, while project-owned files, owner-managed settings, and independently managed components remain outside the updater's write authority.
+Planning analysis must assess distributional impacts, accessibility, environmental effects, equity, and potential harms to communities. Location-sensitive and personal data require documented rights, privacy, tenant isolation, access controls, retention/deletion, and audit.
 
-## Why this exists
+Do not use this repository as an authoritative source of zoning, permit, safety, or planning decisions. Human planning authorities and qualified experts retain decision authority.
 
-Templates are useful scaffolding, but copying files does not provide a safe update lifecycle. A broad synchronization script can overwrite project-specific decisions; a mandatory central service can make otherwise independent repositories operationally dependent on it. Bootstrap takes a different approach: versioned shared capabilities, explicit file ownership, conflict detection, reviewed changes, and destination-owned acceptance.
+## Readiness gates
 
-## Engineering principles
+Product implementation remains deferred until the project has:
+1. A named accountable owner and direct evidence for a distinct planning authority, municipality, infrastructure operator, or planning-consultant workflow.
+2. A defined first city/region, asset classes, spatial and temporal resolution, and decision questions.
+3. Authoritative, permissioned geospatial and temporal sources with provenance, update cadence, coordinate reference systems, coverage, and quality metadata.
+4. Explicit simulation mechanisms, assumptions, calibration data, validation against observed outcomes, and uncertainty quantification.
+5. Reproducible scenario comparison with baselines, sensitivity analysis, and clear separation between observed facts, model outputs, and assumptions.
+6. Assessment of distributional impacts, accessibility, environmental effects, equity, and potential harms to communities.
+7. Privacy and governance for location-sensitive or personal data, tenant isolation, access controls, retention/deletion, and audit.
+8. Representative permissioned fixtures, spatial/temporal consistency tests, model validation, reproducibility, security review, and expert planning validation.
+9. Evidence of non-overlap with shared geospatial, digital-twin, analytics, and optimization capabilities, plus an approved distribution/support/naming strategy.
 
-- **Independent repositories:** a destination remains buildable and maintainable without a live dependency on Bootstrap or Gateway.
-- **Explicit ownership:** only paths marked `bootstrap-managed` are eligible for shared updates.
-- **Immutable inputs:** updates use a pinned 40-character source commit rather than a floating branch.
-- **Plan before mutation:** preview and apply are separate; stale state, digest mismatches, and conflicts stop the operation.
-- **Pull-request governance:** changes are proposed on a branch, checked by the destination's own CI, and merged by its maintainers.
-- **Verified outcomes:** the updater reads back the resulting PR head and checks the expected file content and modes.
-- **Repository-native agent recovery:** one machine-owned Issue stores a compact recovery index; one destination-owned workflow is the only writer; agents read the state and resume exact work rather than publishing competing snapshots.
+See [product readiness](docs/PRODUCT-READINESS.md) and [project positioning](docs/project-positioning.md) for the current decision and evidence requirements.
 
-## Repository-native Agent coordination and recovery
+## Explicit non-claims
 
-Agents can crash, lose context, or run concurrently. Bootstrap does not solve that by adding an Agent Manager, State Server, database, or external queue. The destination repository owns its own recovery state:
+UrbanPlanningTwinForge does not currently claim:
+- An authoritative city or infrastructure model.
+- Validated simulation fidelity or impact prediction.
+- Zoning, permit, safety, or planning determinations.
+- Accurate public-interest or community-impact predictions.
+- Customer adoption, production integration, or validated planning outcomes.
 
-![Pending Work lifecycle for AI agents](website/public/repository-bootstrap-800-light.gif)
+## Repository lifecycle and Bootstrap operations
 
-*The diagram shows how agents discover, claim, resume, and hand off repository-owned work through the Pending Work index.*
-
-- **One state record:** a dedicated open GitHub Issue (`chore: bootstrap pending-work state`, labeled `bootstrap:state`) stores a compact, schema-validated index of relevant Issue/branch/PR relationships.
-- **One canonical writer:** the destination-owned `pending-actions.yml` workflow creates, rebuilds, repairs, and verifies that Issue. Agents are readers; they must not edit its title, label, or body.
-- **Event-driven refresh:** relevant Issue, PR, and issue-linked branch events trigger refreshes; a scheduled refresh repairs missed event paths. Each refresh rebuilds the snapshot from current GitHub state instead of applying event deltas.
-- **Serialized publication:** the writer uses a repository-scoped GitHub Actions concurrency group that serializes refresh publication without cancelling the active run.
-- **Deterministic claims:** agents converge on `<type>/issue-N`, where type is derived from the Issue title. Only a genuinely unrecoverable task uses `<same-type>/issue-N-recovery-K`. GitHub's atomic create-ref operation is the claim boundary; an existing ref is read back and reused, never overwritten or replaced with an alternate name.
-- **Fail-closed recovery:** ambiguous or unknown Issue/branch/PR relationships are not guessed. Partial collection coverage never proves absence; stale and orphaned work is surfaced for inspection, not automatically deleted.
-
-This makes recovery independent of an individual agent's memory. A replacement agent can read the repository-owned index and continue from the recorded refs, while the repository retains the only write authority for the shared snapshot. The index is eventually consistent—not a transactional event ledger—and the design does not promise zero duplicate risk during the refresh gap. See [Pending Work Recovery and Auto-merge Lifecycle](docs/architecture/pending-work-recovery.md) for triggers, schema, permissions, consistency limits, and recovery rules.
-
-## Product scope
-
-See [project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
-
-The product is a **repository template with safe maintenance and repository-native agent recovery**, not a repository fleet manager or autonomous agent runtime.
-
-- Each destination repository remains independent and does not need this repository or the Gateway at runtime.
-- Shared updates are limited to explicitly `bootstrap-managed` paths.
-- Project-owned and owner-managed files/settings are preserved.
-- Shared changes are pinned, reviewed in a destination pull request, and validated by that destination's own CI.
-- Agent recovery requires no external database, hosted state server, fleet dashboard, or external queue. GitHub Issues and Actions provide the repository-local state and serialized writer path.
-- A configured Gateway may optionally handle privileged cross-repository operations; it is not the writer or storage layer for the Pending Work snapshot.
-
-See [the accepted template maintenance architecture](docs/architecture/template-maintenance.md), [existing-repository adoption architecture](docs/architecture/bootstrap-adoption-architecture.md), [adoption program #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149), and [template maintenance issue #19](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/19).
+The product description above is repository-owned. The following sections preserve the shared repository-template operating contract; they describe repository engineering and lifecycle procedures, not product functionality.
 
 ## Create a new repository
 
@@ -92,7 +66,7 @@ See [the accepted template maintenance architecture](docs/architecture/template-
 3. Create the repository. GitHub copies default-branch files into a new repository with fresh, unrelated Git history.
 4. Have the configured central Gateway initialize the destination. The agent submits a Gateway request; Gateway verifies the human requester's effective `admin` permission and dispatches the destination-owned **Initialize template repository** workflow at the exact current default-branch SHA. No local clone, local `gh auth`, or manual Actions dispatch is required. Set `preview_only=true` for a read-only preview.
 5. Review and merge the initialization PR. It updates destination identity/provenance, enrolls the Gateway-verified administrator as the initial Task-v1 actor, and clears copied source verification evidence. It does not push directly to the default branch.
-6. After the initialization PR's exact-head `PR gate` succeeds, have a repository administrator run the Bootstrap administration reconciler with that exact PR-head SHA. It installs and reads back the active all-branches naming Ruleset, protected semantic-version tag Ruleset, and main governance Ruleset. A template copy or initialization PR alone never configures GitHub administration.
+6. After the initialization PR's exact-head `PR gate` succeeds, have a repository administrator run the Bootstrap administration reconciler with that exact PR-head SHA. It installs and reads back the active all-branches naming Ruleset, protected semantic-version tag Ruleset, and main governance Ruleset. It also verifies/enables GitHub Actions pull-request creation through the configured Gateway GH-003 operation, preserving the existing default workflow-token permission. The target App needs repository `Administration:read` to inspect and `Administration:write` to enable it; failure is reported as incomplete, with the exact manual setting path. A template copy or initialization PR alone never configures GitHub administration.
 7. Replace project-specific README sections and review `AGENTS.md`, issue/PR templates, workflows, and engineering policy. Keep only checks that match the new project's real build/test conventions.
 8. Ensure GitHub Actions is enabled and the configured Gateway App installation includes the destination. If the App is configured for selected repositories, include the new destination. GitHub template creation does not copy Actions settings or App installations.
 9. Verify the destination's own CI, rulesets, branch protection, token permissions, and task-v1 behavior before describing it as operational.
