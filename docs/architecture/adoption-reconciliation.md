@@ -52,3 +52,15 @@ The current Gateway child source is pinned at reviewed default-branch commit `46
 
 
 The `legacy-inspect-preserve-v1` migration is deliberately distinct from the older `legacy-inspect-v1` normalizer. It accepts only the exact pinned legacy inspect blob, preserves its original bytes and mode, and causes initial adoption to record `.github/agent-tasks/inspect.sh` as `repository-owned`. A changed or unrecognized destination is blocked. New installations without the legacy file still receive the canonical managed task.
+
+## Current Bootstrap Template Update preview status
+
+On 2027-01-01, the Gateway-approved read-only Template Update Preview was run against immutable Bootstrap source commit `8c2fb383426f0c8123d285a7e80034011f2c8adf` (Bootstrap 1.2.3), after correcting the destination-owned branch-policy attestation.
+
+The Preview returned `BLOCKED`, with no changed paths and no writes. The only reported conflict was `bootstrap-manifest.schema.json`, classified as `MANAGED_PATH_DRIFT` / `THREE_WAY_CONFLICT`. The destination manifest records the schema's registered `update-policy-v1` migration and immutable base `migration-bases/bootstrap-manifest-schema-v2.json` (SHA-256 `773d9fddf7b0d544a55b8463a260aaf7b320de00759ebb30d76423a167154d20`).
+
+The pinned source schema also contains `update-policy-v1`, adds `template-update-three-way-v1` and the optional `source_sha256` managed-path field, and changes `delete_branch_on_merge` from `const: true` to a boolean schema. Both source and destination changed the update-policy definition and migration-ID enum relative to the registered base. The conservative reconciliation engine does not merge JSON semantics or overlapping edits, so it correctly leaves this schema conflict blocked rather than guessing or overwriting destination state.
+
+There is also an upstream component-version mismatch: Bootstrap 1.2.3 at source commit `8c2fb383426f0c8123d285a7e80034011f2c8adf` pins Gateway child `0.8.3` at `e2735e19014b2be88633d346fc465056b153a3f2`, while this destination is already pinned to Gateway `0.8.4` at `46a2dcfa873018869282b223da1c90891132c29c`. Applying that source would risk downgrading the Gateway child.
+
+**Decision:** preserve the destination's Gateway 0.8.4 pin. No Template Update Apply was run. Re-run Preview only after an approved immutable Bootstrap source pins a compatible Gateway child and provides a non-conflicting schema migration contract.
