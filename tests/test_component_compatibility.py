@@ -351,6 +351,7 @@ class ComponentCompatibilityTests(unittest.TestCase):
             {"github-repository-bootstrap": "0.2.22", "github-agent-gateway": "0.3.2"},
             unsupported_pairs,
         )
+        expected.append({"github-repository-bootstrap": "1.0.9", "github-agent-gateway": "0.3.3"})
         current_pair = {
             component_name: component["version"]
             for component_name, component in MATRIX["components"].items()
@@ -365,8 +366,9 @@ class ComponentCompatibilityTests(unittest.TestCase):
         actual = [item["components"] for item in MATRIX["supported_combinations"]]
         self.assertIn(current_pair, actual)
         self.assertEqual(MATRIX["policy_version"], "1.0.40")
-        self.assertEqual(MATRIX["components"]["github-agent-gateway"]["version"], "0.3.3")
-        self.assertEqual(MATRIX["components"]["github-agent-gateway"]["commit"], "8b0b156156411db9cc4ba964e71cbe420a0dc75a")
+        self.assertEqual(MATRIX["components"]["github-agent-gateway"]["version"], "0.8.4")
+        self.assertEqual(MATRIX["components"]["github-agent-gateway"]["commit"], "46a2dcfa873018869282b223da1c90891132c29c")
+        self.assertIn({"github-repository-bootstrap": "1.0.9", "github-agent-gateway": "0.8.4"}, actual)
         self.assertCountEqual(actual, expected)
         for combination in MATRIX["supported_combinations"]:
             with self.subTest(combination=combination["id"]):
@@ -414,10 +416,10 @@ class ComponentCompatibilityTests(unittest.TestCase):
     def test_manifest_accepts_newer_gateway_version_with_immutable_commit(self):
         manifest = json.loads(json.dumps(MANIFEST))
         gateway = manifest["desired_state"]["components"]["github-agent-gateway"]
-        gateway["version"] = "0.3.3"
+        gateway["version"] = "0.8.4"
         gateway["channel"] = "stable"
         gateway["commit"] = "a" * 40
-        manifest["gateway"]["skill_version"] = "0.3.2"
+        manifest["gateway"]["skill_version"] = "0.8.4"
         manifest["gateway"]["commit"] = "a" * 40
         self.assertEqual(validate_manifest_compatibility(manifest, MATRIX), [])
 
