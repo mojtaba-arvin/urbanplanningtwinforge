@@ -34,7 +34,7 @@ class RepositoryAdministrationContractTests(unittest.TestCase):
         self.assertEqual(
             admin["observed"]["settings"],
             {
-                "allow_auto_merge": False,
+                "allow_auto_merge": True,
                 "delete_branch_on_merge": False,
                 "allow_merge_commit": True,
                 "allow_rebase_merge": True,
@@ -43,20 +43,24 @@ class RepositoryAdministrationContractTests(unittest.TestCase):
         )
         self.assertEqual(admin["observed"]["rulesets"], "PRESERVED")
         evidence = admin["observed"]["evidence"]
-        self.assertEqual(evidence["source_merged_pr_number"], 15)
+        self.assertEqual(evidence["source_merged_pr_number"], 19)
         self.assertEqual(
             evidence["source_merge_sha"],
-            "d7733c3f6b0e5eb0e2f3e4d7f719ef2f97374ace",
+            "bab0c7105f707fb6a3f3d29217c1d7c00ea4cfa8",
         )
         self.assertEqual(
             evidence["audit_request_id"],
-            "agent-20270101-urbanplan-repository-admin-audit-0001",
+            "agent-20270101-urbanplan-repository-admin-audit-0003",
         )
-        self.assertEqual(admin["reconciliation"]["status"], "AWAITING_ADMIN_AUTHORIZATION")
-        self.assertEqual(admin["reconciliation"]["readback"], "MISMATCH")
+        self.assertEqual(admin["reconciliation"]["status"], "UNKNOWN")
+        self.assertEqual(admin["reconciliation"]["readback"], "MATCH")
         self.assertIs(
-            admin["reconciliation"]["terminal_evidence"]["readback_value"], False
+            admin["reconciliation"]["terminal_evidence"]["readback_value"], True
         )
+        terminal = admin["reconciliation"]["terminal_evidence"]
+        self.assertEqual(terminal["terminal_status"], "ok")
+        self.assertEqual(terminal["issue_number"], 20338)
+        self.assertEqual(terminal["authorization_issue_number"], 20338)
 
     def test_manifest_validation_accepts_admin_contract(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
