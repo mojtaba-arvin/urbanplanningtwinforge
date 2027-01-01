@@ -637,6 +637,16 @@
       "manifest_schema": 2,
       "gateway_protocol": "gateway-request:v1",
       "task_contract": "task-v1"
+    },
+    {
+      "id": "bootstrap-v1-0-9-gateway-v0-8-4",
+      "components": {
+        "github-repository-bootstrap": "1.0.9",
+        "github-agent-gateway": "0.8.4"
+      },
+      "manifest_schema": 2,
+      "gateway_protocol": "gateway-request:v1",
+      "task_contract": "task-v1"
     }
   ],
   "unsupported_combinations": [
