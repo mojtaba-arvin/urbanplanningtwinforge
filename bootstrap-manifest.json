@@ -658,9 +658,9 @@
     },
     "observed": {
       "status": "OBSERVED",
-      "observed_at": "2027-01-01T15:17:19.534145Z",
+      "observed_at": "2027-01-01T15:40:44.675986Z",
       "settings": {
-        "allow_auto_merge": false,
+        "allow_auto_merge": true,
         "delete_branch_on_merge": false,
         "allow_merge_commit": true,
         "allow_rebase_merge": true,
@@ -668,11 +668,11 @@
       },
       "rulesets": "PRESERVED",
       "evidence": {
-        "source_merged_pr_number": 15,
-        "source_merge_sha": "d7733c3f6b0e5eb0e2f3e4d7f719ef2f97374ace",
-        "audit_request_id": "agent-20270101-urbanplan-repository-admin-audit-0001",
-        "audit_idempotency_key": "3e0fb7a75a1f0e5243ce174abd65ebfda7772c008eb8bf69a11491fb68ffa747",
-        "manifest_blob_sha": "3aae0fb65df2931f721c9029a1eb05107007d82e",
+        "source_merged_pr_number": 19,
+        "source_merge_sha": "bab0c7105f707fb6a3f3d29217c1d7c00ea4cfa8",
+        "audit_request_id": "agent-20270101-urbanplan-repository-admin-audit-0003",
+        "audit_idempotency_key": "3f2008b6aee776343dff48eb9de4fde04a935ba27e2c408b9009e287dd0a766c",
+        "manifest_blob_sha": "1f56e1b88027ddf1769298fa96b56f5a08bf2818",
         "target_repository_id": 1511056572,
         "gateway_sha": "46a2dcfa873018869282b223da1c90891132c29c",
         "rulesets_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -680,20 +680,20 @@
       }
     },
     "reconciliation": {
-      "status": "AWAITING_ADMIN_AUTHORIZATION",
+      "status": "UNKNOWN",
       "gateway_operation": "GH-024",
-      "request_id": null,
-      "readback": "MISMATCH",
+      "request_id": "agent-20270101-urbanplan-enable-repository-auto-merge-0002",
+      "readback": "MATCH",
       "terminal_evidence": {
-        "request_id": null,
-        "issue_number": null,
-        "terminal_status": "NOT_REQUESTED",
-        "run_url": null,
-        "result_url": null,
-        "result_sha256": null,
-        "readback_value": false,
-        "readback_at": "2027-01-01T15:17:19.534145Z",
-        "authorization_issue_number": null
+        "request_id": "agent-20270101-urbanplan-enable-repository-auto-merge-0002",
+        "issue_number": 20338,
+        "terminal_status": "ok",
+        "run_url": "https://github.com/mojtaba-arvin/github-agent-gateway/actions/runs/53158733177",
+        "result_url": "https://github.com/mojtaba-arvin/github-agent-gateway/issues/20338#issuecomment-8284342625",
+        "result_sha256": "3006a53a1da95116295d500f86a92542238702cf161cb5cd27b9ca250d4cd75c",
+        "readback_value": true,
+        "readback_at": "2027-01-01T15:42:59.060870Z",
+        "authorization_issue_number": 20338
       }
     }
   },
