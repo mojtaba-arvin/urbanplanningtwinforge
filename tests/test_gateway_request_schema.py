@@ -54,6 +54,7 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
         self.assertNotIn("const", template_update_preview["properties"]["source_commit"])
         self.assertEqual(template_update_preview["properties"]["source_commit"]["default"], BOOTSTRAP_TEMPLATE_SOURCE)
         self.assertIn(BOOTSTRAP_TEMPLATE_SOURCE, template_update_preview["properties"]["source_commit"]["enum"])
+
     def test_generated_ref_delete_envelope_passes_the_pinned_gateway_schema(self):
         envelope = {
             "schema_version": 1,
