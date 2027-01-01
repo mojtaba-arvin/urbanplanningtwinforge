@@ -30,8 +30,33 @@ class RepositoryAdministrationContractTests(unittest.TestCase):
         self.assertIs(admin["desired"]["delete_branch_on_merge"], True)
         self.assertEqual(admin["desired"]["merge_methods"], "PRESERVE_EXISTING")
         self.assertEqual(admin["desired"]["rulesets"], "PRESERVE_EXISTING")
-        self.assertEqual(admin["observed"]["status"], "NOT_OBSERVED")
-        self.assertEqual(admin["reconciliation"]["status"], "NOT_REQUESTED")
+        self.assertEqual(admin["observed"]["status"], "OBSERVED")
+        self.assertEqual(
+            admin["observed"]["settings"],
+            {
+                "allow_auto_merge": False,
+                "delete_branch_on_merge": False,
+                "allow_merge_commit": True,
+                "allow_rebase_merge": True,
+                "allow_squash_merge": True,
+            },
+        )
+        self.assertEqual(admin["observed"]["rulesets"], "PRESERVED")
+        evidence = admin["observed"]["evidence"]
+        self.assertEqual(evidence["source_merged_pr_number"], 15)
+        self.assertEqual(
+            evidence["source_merge_sha"],
+            "d7733c3f6b0e5eb0e2f3e4d7f719ef2f97374ace",
+        )
+        self.assertEqual(
+            evidence["audit_request_id"],
+            "agent-20270101-urbanplan-repository-admin-audit-0001",
+        )
+        self.assertEqual(admin["reconciliation"]["status"], "AWAITING_ADMIN_AUTHORIZATION")
+        self.assertEqual(admin["reconciliation"]["readback"], "MISMATCH")
+        self.assertIs(
+            admin["reconciliation"]["terminal_evidence"]["readback_value"], False
+        )
 
     def test_manifest_validation_accepts_admin_contract(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
