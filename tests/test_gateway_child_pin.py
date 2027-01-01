@@ -67,7 +67,7 @@ class GatewayChildPinValidationTests(unittest.TestCase):
     def test_exact_pinned_gateway_version_is_required(self):
         root, ref = self.make_root()
         version = validate_gateway_child_pin(root, lambda repository, pinned_ref: "0.8.4")
-        self.assertEqual(version, "0.3.3")
+        self.assertEqual(version, "0.8.4")
 
     def test_rejects_stale_skill_lock_even_when_locator_and_lock_agree(self):
         root, _ = self.make_root(locator_version="0.2.3", lock_version="0.2.3")
@@ -86,7 +86,7 @@ class GatewayChildPinValidationTests(unittest.TestCase):
         manifest["gateway"]["skill_version"] = "0.3.2"
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "manifest Gateway pin disagrees"):
-            validate_gateway_child_pin(root, lambda repository, ref: "0.3.3")
+            validate_gateway_child_pin(root, lambda repository, ref: "0.8.4")
 
     def test_rejects_skill_lock_bound_to_a_different_ref(self):
         root, _ = self.make_root(lock_ref="b" * 40)
