@@ -12,7 +12,7 @@
   },
   "gateway": {
     "repository": "mojtaba-arvin/github-agent-gateway",
-    "commit": "8b0b156156411db9cc4ba964e71cbe420a0dc75a",
+    "commit": "46a2dcfa873018869282b223da1c90891132c29c",
     "enabled_task_types": [
       "inspect",
       "test",
@@ -36,7 +36,7 @@
     "repository_id": 1485549376,
     "app_id": 6081322,
     "visibility": "public",
-    "skill_version": "0.3.3"
+    "skill_version": "0.8.4"
   },
   "identity": {
     "trusted_actor_ids": [
@@ -75,9 +75,9 @@
       },
       "github-agent-gateway": {
         "repository": "mojtaba-arvin/github-agent-gateway",
-        "version": "0.3.3",
+        "version": "0.8.4",
         "channel": "stable",
-        "commit": "8b0b156156411db9cc4ba964e71cbe420a0dc75a",
+        "commit": "46a2dcfa873018869282b223da1c90891132c29c",
         "contracts": {
           "request_protocol": "gateway-request:v1",
           "task_contract": "task-v1",
@@ -381,11 +381,11 @@
       },
       ".github/agent-gateway.json": {
         "owner": "externally-managed",
-        "sha256": "35bcbe1abd7a7bb3063cd4f685d6113cc3234fe9bd56aad6a93d1accc8577bce"
+        "sha256": "cbd4a12846c999124a53c676b5985e0dee9d19d737c6ada44b8ee92ccb58ede6"
       },
       ".github/agent-gateway-skill.json": {
         "owner": "externally-managed",
-        "sha256": "d04bc2f0601eeecb3b8f39761087c1a339c49812ddd7edbcaec96135828d9d19"
+        "sha256": "d27f183625b019cdc413aa8abd7cadede45464ac1141833043de9c03b3d3dd8b"
       },
       ".agents/skills/bootstrap-adoption/SKILL.md": {
         "owner": "bootstrap-managed",
