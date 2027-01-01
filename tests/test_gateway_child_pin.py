@@ -9,7 +9,7 @@ from scripts.validate_gateway_child_pin import validate_gateway_child_pin
 
 
 class GatewayChildPinValidationTests(unittest.TestCase):
-    def make_root(self, *, locator_version="0.3.3", lock_version="0.3.3", gateway_ref="8b0b156156411db9cc4ba964e71cbe420a0dc75a", lock_ref=None):
+    def make_root(self, *, locator_version="0.8.4", lock_version="0.8.4", gateway_ref="46a2dcfa873018869282b223da1c90891132c29c", lock_ref=None):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
@@ -66,13 +66,13 @@ class GatewayChildPinValidationTests(unittest.TestCase):
 
     def test_exact_pinned_gateway_version_is_required(self):
         root, ref = self.make_root()
-        version = validate_gateway_child_pin(root, lambda repository, pinned_ref: "0.3.3")
+        version = validate_gateway_child_pin(root, lambda repository, pinned_ref: "0.8.4")
         self.assertEqual(version, "0.3.3")
 
     def test_rejects_stale_skill_lock_even_when_locator_and_lock_agree(self):
         root, _ = self.make_root(locator_version="0.2.3", lock_version="0.2.3")
-        with self.assertRaisesRegex(ValueError, "pinned Gateway VERSION='0.3.3'"):
-            validate_gateway_child_pin(root, lambda repository, ref: "0.3.3")
+        with self.assertRaisesRegex(ValueError, "pinned Gateway VERSION='0.8.4'"):
+            validate_gateway_child_pin(root, lambda repository, ref: "0.8.4")
 
     def test_rejects_consistent_but_outdated_gateway_child(self):
         root, _ = self.make_root(locator_version="0.3.2", lock_version="0.3.2", gateway_ref="a0c9a59c003816de20e03106278b654ad3d894e7")
