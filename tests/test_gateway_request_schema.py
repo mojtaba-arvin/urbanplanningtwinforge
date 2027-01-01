@@ -10,11 +10,11 @@ from jsonschema import Draft202012Validator, ValidationError
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "tests/fixtures/gateway-request-v1.schema.json"
 GATEWAY_REPOSITORY = "mojtaba-arvin/github-agent-gateway"
-GATEWAY_SKILL_VERSION = "0.3.3"
-BOOTSTRAP_TEMPLATE_SOURCE = "653aa7f005ee95a56cbf709ace7608cde36ac82a"
-GATEWAY_REF = "8b0b156156411db9cc4ba964e71cbe420a0dc75a"
-SCHEMA_BLOB_SHA = "fdc187eb8e39cbf139d4db69e296edfd389370dc"
-SCHEMA_SHA256 = "d8a1e2d7a7a44cd1a7138d9ea5010bbb36917b220a53aa3f2109b047e494a3e9"
+GATEWAY_SKILL_VERSION = "0.8.4"
+BOOTSTRAP_TEMPLATE_SOURCE = "8c2fb383426f0c8123d285a7e80034011f2c8adf"
+GATEWAY_REF = "46a2dcfa873018869282b223da1c90891132c29c"
+SCHEMA_BLOB_SHA = "eaf8aa63705f75ddfc3db2e339d7091a28d6878a"
+SCHEMA_SHA256 = "e3492d118419df3d6184272363bbefb0a823d2cd19f08ccc00ce05ec82fa3385"
 
 
 class GatewayPinnedRequestSchemaTests(unittest.TestCase):
@@ -46,12 +46,14 @@ class GatewayPinnedRequestSchemaTests(unittest.TestCase):
         self.assertEqual(git_blob, SCHEMA_BLOB_SHA)
         self.assertEqual(hashlib.sha256(self.raw_schema).hexdigest(), SCHEMA_SHA256)
 
-    def test_gateway_v033_allows_current_source_for_template_updates_but_keeps_initial_adoption_allowlist(self):
+    def test_gateway_v084_allows_current_source_for_template_updates_but_keeps_initial_adoption_allowlist(self):
         params = self.schema["allOf"][0]["then"]["properties"]["params"]["oneOf"]
         initial_preview = next(item for item in params if item["properties"]["operation"].get("const") == "preview")
         template_update_preview = next(item for item in params if item["properties"]["operation"].get("const") == "template_update_preview")
-        self.assertEqual(initial_preview["properties"]["source_commit"]["const"], "f15d9003f51495a3998a972b7306a77f71852492")
+        self.assertEqual(initial_preview["properties"]["source_commit"]["const"], "b00b2acac7c59a15b074aa71c5a049b4d317ac7b")
         self.assertNotIn("const", template_update_preview["properties"]["source_commit"])
+        self.assertEqual(template_update_preview["properties"]["source_commit"]["default"], BOOTSTRAP_TEMPLATE_SOURCE)
+        self.assertIn(BOOTSTRAP_TEMPLATE_SOURCE, template_update_preview["properties"]["source_commit"]["enum"])
     def test_generated_ref_delete_envelope_passes_the_pinned_gateway_schema(self):
         envelope = {
             "schema_version": 1,
